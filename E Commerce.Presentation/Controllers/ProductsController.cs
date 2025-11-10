@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using E_Commerce.Services_Abstraction;
+using E_Commerce.Shared;
 using E_Commerce.Shared.DTOs.ProductDTOs;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,9 +20,9 @@ namespace E_Commerce.Presentation.Controllers
             _productServices = productServices;
         }
         [HttpGet()]
-        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetProducts()
+        public async Task<ActionResult<IEnumerable<ProductDTO>>> GetProducts([FromQuery]ProductQueryParams queryParams)
         {
-            var Products = await _productServices.GetAllProductsAsync();
+            var Products = await _productServices.GetAllProductsAsync(queryParams);
             return Ok(Products);
         }
         [HttpGet("{id}")]

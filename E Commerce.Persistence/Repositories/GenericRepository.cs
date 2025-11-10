@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using E_Commerce.Domain.Contracts;
@@ -20,9 +21,26 @@ namespace E_Commerce.Persistence.Repositories
 
         public async Task AddAsync(TEntity entity) => await _dbContext.Set<TEntity>().AddAsync(entity);
 
-        public async Task<IEnumerable<TEntity>> GetAllAsync() => await _dbContext.Set<TEntity>().ToListAsync();
+        public async Task<int> CountAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            return await specificationsEvaluater.CreateQuery(_dbContext.Set<TEntity>().AsQueryable(), specifications).CountAsync();
+        }
 
-        public async Task<TEntity?> GetByIdAsync(TKey id) => await _dbContext.Set<TEntity>().FindAsync(id);
+        public async Task<IEnumerable<TEntity>> GetAllAsync() =>  await _dbContext.Set<TEntity>().ToListAsync();
+
+
+        public async Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            return await  specificationsEvaluater.CreateQuery(_dbContext.Set<TEntity>().AsQueryable(), specifications).ToListAsync();
+        }
+
+        //public async Task<TEntity?> GetByIdAsync(TKey id) => await _dbContext.Set<TEntity>().FindAsync(id);
+
+        public Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            var query = specificationsEvaluater.CreateQuery(_dbContext.Set<TEntity>().AsQueryable(), specifications);
+            return query.FirstOrDefaultAsync();
+        }
 
         public void Remove(TEntity entity) => _dbContext.Set<TEntity>().Remove(entity);
 
