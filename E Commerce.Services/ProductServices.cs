@@ -32,7 +32,7 @@ namespace E_Commerce.Services
 
         public async Task<PaginatedResult<ProductDTO>>GetAllProductsAsync(ProductQueryParams queryParams)
         {
-            var Repo = _unitOfWork.GetRepository<Product, int>();
+           var Repo = _unitOfWork.GetRepository<Product, int>();
            var Spec = new ProductWithTypeAndBrandSpecification(queryParams);
            var Products = await Repo.GetAllAsync(Spec);
            var DataToReturn  = _mapper.Map<IEnumerable<ProductDTO>>(Products);
@@ -46,7 +46,6 @@ namespace E_Commerce.Services
         public async Task<IEnumerable<TypeDTO>> GetAllTypesAsync()
         {
             var Types = await _unitOfWork.GetRepository<ProductType, int>().GetAllAsync();
-
             return _mapper.Map<IEnumerable<TypeDTO>>(Types);
 
 
