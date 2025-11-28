@@ -12,9 +12,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace E_Commerce.Presentation.Controllers
 {
-    [ApiController]
-    [Route("api/[Controller]")]
-    public class ProductsController  : ControllerBase
+    public class ProductsController : ApiBaseController
     {
        
         public IProductServices _productServices { get; }
@@ -33,7 +31,7 @@ namespace E_Commerce.Presentation.Controllers
         public async Task<ActionResult<ProductDTO>> GetProduct(int id)
         {
             var Product = await _productServices.GetProductByIdAsync(id);
-            return Ok(Product);
+            return HandleResult<ProductDTO>(Product);
         }
         [HttpGet("Brands")]
         public async Task<ActionResult<IEnumerable<BrandDTO>>> GetAllBrands()

@@ -9,9 +9,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace E_Commerce.Presentation.Controllers
 {
-    [ApiController]
-    [Route("api/[Controller]")]
-    public class BasketsController : ControllerBase
+  
+    public class BasketsController : ApiBaseController
     {
         public IBasketService _basketService;
         public BasketsController(IBasketService basketService)

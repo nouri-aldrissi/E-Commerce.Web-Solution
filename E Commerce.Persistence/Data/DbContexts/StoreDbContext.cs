@@ -10,11 +10,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace E_Commerce.Persistence.Data.DbContexts
 {
-    public class StoreDbContext : DbContext
+    public class StoreDbContext : DbContext     //IdentityDbContext
     {
         public StoreDbContext(DbContextOptions<StoreDbContext> options):base(options)
         {
-            
+          
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

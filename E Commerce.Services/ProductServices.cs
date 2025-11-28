@@ -9,6 +9,7 @@ using E_Commerce.Domain.Entities.ProductModule;
 using E_Commerce.Services.Specifications;
 using E_Commerce.Services_Abstraction;
 using E_Commerce.Shared;
+using E_Commerce.Shared.CommenResult;
 using E_Commerce.Shared.DTOs.ProductDTOs;
 
 namespace E_Commerce.Services
@@ -51,15 +52,13 @@ namespace E_Commerce.Services
 
         }
 
-        public async Task<ProductDTO> GetProductByIdAsync(int id)
+        public async Task<Result<ProductDTO>> GetProductByIdAsync(int id)
         {
             var Spec = new ProductWithTypeAndBrandSpecification(id);
             var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(Spec);
             if (product == null)
-            {
-               throw new Exception($"Product with Id {id} not found.");
-            }
-            return _mapper.Map<ProductDTO>(product);
+                return Error.NotFound("Product.notFound", $"Product With Id {id} Not Found");
+            return _mapper.Map<ProductDTO>(product) ;
 
         }
     }
